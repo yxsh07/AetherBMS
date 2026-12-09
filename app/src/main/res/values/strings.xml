@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">AetherBMS</string>
+    <string name="site_header_title">Virtual Multispecialty Hospital — Floor 1</string>
+    <string name="connection_live_sim">LIVE · SIM</string>
+    <string name="connection_offline_queue">OFFLINE QUEUE</string>
+    <string name="nav_overview">Overview</string>
+    <string name="nav_floorplan">Floorplan</string>
+    <string name="nav_plant">Plant</string>
+    <string name="nav_alarms">Alarms</string>
+    <string name="nav_field_ops">Field Ops</string>
+    <string name="search_placeholder">Search asset ID or clinical zone…</string>
+    <string name="rbac_engineer_required">Engineer Role Required</string>
+    <string name="safe_control_waiting">Waiting for equipment confirmation…</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_role_switcher">Switch active operator role</string>
+    <string name="cd_connection_toggle">Toggle live simulation or offline queue mode</string>
+    <string name="cd_reset_floorplan">Reset floorplan zoom and pan</string>
+</resources>

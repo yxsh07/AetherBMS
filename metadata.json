@@ -1,0 +1,6 @@
+{
+  "name": "AetherBMS",
+  "description": "Virtual Hospital Cloud HVAC Building Management System featuring ISA-101 High-Performance HMI, interactive 2D clinical floorplan, P&ID plant schematic, BACnet 16-level priority control, and live RBAC.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
