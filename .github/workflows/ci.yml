@@ -133,6 +133,10 @@ jobs:
               "CLAUDE.md",
               "GEMINI.md",
               "README.md",
+              ".worktreeinclude",
+              ".claude/settings.json",
+              ".githooks/pre-commit",
+              ".githooks/pre-push",
               "repomix.config.json",
               "backend/AGENTS.md",
               "sim-adapter/AGENTS.md",
@@ -154,12 +158,16 @@ jobs:
           assert "AGENTS.md" in (root / "GEMINI.md").read_text(encoding="utf-8")
 
           for jf in (
+              ".claude/settings.json",
               "docs/contracts/openapi.json",
               "docs/contracts/mqtt_schemas.json",
               "repomix.config.json",
               "graphify-out/graph.json",
           ):
               json.loads((root / jf).read_text(encoding="utf-8"))
+
+          assert "Branch-First" in (root / "AGENTS.md").read_text(encoding="utf-8")
+          assert "Branch-First" in (root / "GEMINI.md").read_text(encoding="utf-8")
 
           for yf in ("sim-adapter/point_mapping.yaml", "sim-adapter/influx_point_map.yaml"):
               yaml.safe_load((root / yf).read_text(encoding="utf-8"))
