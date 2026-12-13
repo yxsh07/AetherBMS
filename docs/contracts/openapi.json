@@ -1,0 +1,2275 @@
+{
+  "components": {
+    "schemas": {
+      "AhuDto": {
+        "properties": {
+          "cooling_valve_percent": {
+            "title": "Cooling Valve Percent",
+            "type": "integer"
+          },
+          "fan_speed_percent": {
+            "title": "Fan Speed Percent",
+            "type": "integer"
+          },
+          "filter_delta_p_pa": {
+            "title": "Filter Delta P Pa",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "oa_damper_percent": {
+            "title": "Oa Damper Percent",
+            "type": "integer"
+          },
+          "return_air_temp_c": {
+            "title": "Return Air Temp C",
+            "type": "number"
+          },
+          "state": {
+            "title": "State",
+            "type": "string"
+          },
+          "static_pressure_pa": {
+            "title": "Static Pressure Pa",
+            "type": "integer"
+          },
+          "supply_air_temp_c": {
+            "title": "Supply Air Temp C",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "state",
+          "supply_air_temp_c",
+          "return_air_temp_c",
+          "static_pressure_pa",
+          "fan_speed_percent",
+          "oa_damper_percent",
+          "cooling_valve_percent",
+          "filter_delta_p_pa"
+        ],
+        "title": "AhuDto",
+        "type": "object"
+      },
+      "AlarmAckRequestDto": {
+        "properties": {
+          "acknowledged_at_iso": {
+            "title": "Acknowledged At Iso",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "operator_role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operator Role"
+          }
+        },
+        "required": [
+          "acknowledged_at_iso"
+        ],
+        "title": "AlarmAckRequestDto",
+        "type": "object"
+      },
+      "AlarmDto": {
+        "properties": {
+          "acknowledged_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acknowledged By"
+          },
+          "asset_id": {
+            "title": "Asset Id",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "is_acknowledged": {
+            "default": false,
+            "title": "Is Acknowledged",
+            "type": "boolean"
+          },
+          "is_root_cause": {
+            "title": "Is Root Cause",
+            "type": "boolean"
+          },
+          "limit_value": {
+            "title": "Limit Value",
+            "type": "string"
+          },
+          "measured_value": {
+            "title": "Measured Value",
+            "type": "string"
+          },
+          "parent_alarm_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Alarm Id"
+          },
+          "priority": {
+            "title": "Priority",
+            "type": "string"
+          },
+          "subsystem": {
+            "title": "Subsystem",
+            "type": "string"
+          },
+          "timestamp": {
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "asset_id",
+          "title",
+          "subsystem",
+          "measured_value",
+          "limit_value",
+          "priority",
+          "timestamp",
+          "is_root_cause"
+        ],
+        "title": "AlarmDto",
+        "type": "object"
+      },
+      "AttendanceRequestDto": {
+        "properties": {
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "geofence_label": {
+            "default": "On-Site: Virtual Hospital Plant Room",
+            "title": "Geofence Label",
+            "type": "string"
+          },
+          "gps_accuracy_m": {
+            "default": 8,
+            "title": "Gps Accuracy M",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "title": "AttendanceRequestDto",
+        "type": "object"
+      },
+      "AttendanceResponseDto": {
+        "properties": {
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "operator_role": {
+            "title": "Operator Role",
+            "type": "string"
+          },
+          "recorded_at": {
+            "title": "Recorded At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "action",
+          "operator_role",
+          "recorded_at"
+        ],
+        "title": "AttendanceResponseDto",
+        "type": "object"
+      },
+      "AuditLogDto": {
+        "properties": {
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "actor_email": {
+            "title": "Actor Email",
+            "type": "string"
+          },
+          "actor_role": {
+            "title": "Actor Role",
+            "type": "string"
+          },
+          "asset_id": {
+            "title": "Asset Id",
+            "type": "string"
+          },
+          "created_at_iso": {
+            "title": "Created At Iso",
+            "type": "string"
+          },
+          "expires_at_iso": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At Iso"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "new_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "New Value"
+          },
+          "point_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Point Id"
+          },
+          "previous_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Value"
+          },
+          "priority_level": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Priority Level"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "actor_email",
+          "actor_role",
+          "asset_id",
+          "action",
+          "reason",
+          "created_at_iso"
+        ],
+        "title": "AuditLogDto",
+        "type": "object"
+      },
+      "BuildingSnapshotDto": {
+        "properties": {
+          "alarms": {
+            "items": {
+              "$ref": "#/components/schemas/AlarmDto"
+            },
+            "title": "Alarms",
+            "type": "array"
+          },
+          "chiller": {
+            "$ref": "#/components/schemas/ChillerDto"
+          },
+          "device_status": {
+            "default": "LIVE",
+            "title": "Device Status",
+            "type": "string"
+          },
+          "floor_label": {
+            "title": "Floor Label",
+            "type": "string"
+          },
+          "heat_pump": {
+            "$ref": "#/components/schemas/HeatPumpDto"
+          },
+          "main_ahu": {
+            "$ref": "#/components/schemas/AhuDto"
+          },
+          "primary_pump": {
+            "$ref": "#/components/schemas/PumpDto"
+          },
+          "site_name": {
+            "title": "Site Name",
+            "type": "string"
+          },
+          "timestamp_epoch_ms": {
+            "title": "Timestamp Epoch Ms",
+            "type": "integer"
+          },
+          "work_orders": {
+            "items": {
+              "$ref": "#/components/schemas/TicketDto"
+            },
+            "title": "Work Orders",
+            "type": "array"
+          },
+          "zones": {
+            "items": {
+              "$ref": "#/components/schemas/ClinicalZoneDto"
+            },
+            "title": "Zones",
+            "type": "array"
+          }
+        },
+        "required": [
+          "site_name",
+          "floor_label",
+          "timestamp_epoch_ms",
+          "chiller",
+          "primary_pump",
+          "heat_pump",
+          "main_ahu",
+          "zones",
+          "alarms"
+        ],
+        "title": "BuildingSnapshotDto",
+        "type": "object"
+      },
+      "ChillerDto": {
+        "properties": {
+          "chwr_temp_c": {
+            "title": "Chwr Temp C",
+            "type": "number"
+          },
+          "chws_temp_c": {
+            "title": "Chws Temp C",
+            "type": "number"
+          },
+          "cooling_load_tr": {
+            "title": "Cooling Load Tr",
+            "type": "number"
+          },
+          "cop": {
+            "title": "Cop",
+            "type": "number"
+          },
+          "delta_t_c": {
+            "title": "Delta T C",
+            "type": "number"
+          },
+          "discharge_temp_c": {
+            "title": "Discharge Temp C",
+            "type": "number"
+          },
+          "efficiency_kw_per_tr": {
+            "title": "Efficiency Kw Per Tr",
+            "type": "number"
+          },
+          "flow_lps": {
+            "title": "Flow Lps",
+            "type": "number"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "load_percent": {
+            "title": "Load Percent",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "power_kw": {
+            "title": "Power Kw",
+            "type": "number"
+          },
+          "state": {
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "state",
+          "chws_temp_c",
+          "chwr_temp_c",
+          "delta_t_c",
+          "flow_lps",
+          "power_kw",
+          "cooling_load_tr",
+          "efficiency_kw_per_tr",
+          "cop",
+          "load_percent",
+          "discharge_temp_c"
+        ],
+        "title": "ChillerDto",
+        "type": "object"
+      },
+      "ClinicalZoneDto": {
+        "properties": {
+          "boptest_zone_id": {
+            "title": "Boptest Zone Id",
+            "type": "string"
+          },
+          "cooling_setpoint_c": {
+            "title": "Cooling Setpoint C",
+            "type": "number"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "pressure_pa": {
+            "title": "Pressure Pa",
+            "type": "number"
+          },
+          "reheat_valve_percent": {
+            "title": "Reheat Valve Percent",
+            "type": "integer"
+          },
+          "rh_percent": {
+            "title": "Rh Percent",
+            "type": "integer"
+          },
+          "temp_c": {
+            "title": "Temp C",
+            "type": "number"
+          },
+          "vav_damper_percent": {
+            "title": "Vav Damper Percent",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "boptest_zone_id",
+          "name",
+          "temp_c",
+          "rh_percent",
+          "pressure_pa",
+          "cooling_setpoint_c",
+          "vav_damper_percent",
+          "reheat_valve_percent"
+        ],
+        "title": "ClinicalZoneDto",
+        "type": "object"
+      },
+      "CommandAckResponseDto": {
+        "properties": {
+          "active_priority": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active Priority"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ],
+        "title": "CommandAckResponseDto",
+        "type": "object"
+      },
+      "CreateTicketRequestDto": {
+        "properties": {
+          "asset_id": {
+            "title": "Asset Id",
+            "type": "string"
+          },
+          "created_by_role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created By Role"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "linked_alarm_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Linked Alarm Id"
+          },
+          "photo_attachment_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Photo Attachment Ref"
+          },
+          "severity": {
+            "title": "Severity",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "asset_id",
+          "title",
+          "description",
+          "severity"
+        ],
+        "title": "CreateTicketRequestDto",
+        "type": "object"
+      },
+      "EquipmentSummaryDto": {
+        "properties": {
+          "brick_class": {
+            "title": "Brick Class",
+            "type": "string"
+          },
+          "floor_code": {
+            "title": "Floor Code",
+            "type": "string"
+          },
+          "has_manual_p8": {
+            "default": false,
+            "title": "Has Manual P8",
+            "type": "boolean"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "key_metrics": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Key Metrics",
+            "type": "object"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "space_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Space Id"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "subsystem": {
+            "title": "Subsystem",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "floor_code",
+          "name",
+          "brick_class",
+          "subsystem",
+          "status"
+        ],
+        "title": "EquipmentSummaryDto",
+        "type": "object"
+      },
+      "FloorSnapshotDto": {
+        "properties": {
+          "alarms": {
+            "items": {
+              "$ref": "#/components/schemas/AlarmDto"
+            },
+            "title": "Alarms",
+            "type": "array"
+          },
+          "device_status": {
+            "default": "LIVE",
+            "title": "Device Status",
+            "type": "string"
+          },
+          "equipment": {
+            "items": {
+              "$ref": "#/components/schemas/EquipmentSummaryDto"
+            },
+            "title": "Equipment",
+            "type": "array"
+          },
+          "floor": {
+            "$ref": "#/components/schemas/FloorSummaryDto"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/PointDetailDto"
+            },
+            "title": "Points",
+            "type": "array"
+          },
+          "site_name": {
+            "title": "Site Name",
+            "type": "string"
+          },
+          "timestamp_epoch_ms": {
+            "title": "Timestamp Epoch Ms",
+            "type": "integer"
+          },
+          "zones": {
+            "items": {
+              "$ref": "#/components/schemas/ClinicalZoneDto"
+            },
+            "title": "Zones",
+            "type": "array"
+          }
+        },
+        "required": [
+          "floor",
+          "site_name",
+          "timestamp_epoch_ms"
+        ],
+        "title": "FloorSnapshotDto",
+        "type": "object"
+      },
+      "FloorSummaryDto": {
+        "properties": {
+          "active_alarm_count": {
+            "title": "Active Alarm Count",
+            "type": "integer"
+          },
+          "avg_temp_c": {
+            "title": "Avg Temp C",
+            "type": "number"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "equipment_count": {
+            "title": "Equipment Count",
+            "type": "integer"
+          },
+          "floor_type": {
+            "title": "Floor Type",
+            "type": "string"
+          },
+          "ikw_per_tr": {
+            "title": "Ikw Per Tr",
+            "type": "number"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "power_kw": {
+            "title": "Power Kw",
+            "type": "number"
+          },
+          "sort_order": {
+            "title": "Sort Order",
+            "type": "integer"
+          },
+          "zone_count": {
+            "title": "Zone Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "sort_order",
+          "floor_type",
+          "zone_count",
+          "equipment_count",
+          "active_alarm_count",
+          "power_kw",
+          "ikw_per_tr",
+          "avg_temp_c"
+        ],
+        "title": "FloorSummaryDto",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HeatPumpDto": {
+        "properties": {
+          "cop": {
+            "title": "Cop",
+            "type": "number"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "power_kw": {
+            "title": "Power Kw",
+            "type": "number"
+          },
+          "return_temp_c": {
+            "title": "Return Temp C",
+            "type": "number"
+          },
+          "state": {
+            "title": "State",
+            "type": "string"
+          },
+          "supply_temp_c": {
+            "title": "Supply Temp C",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "state",
+          "supply_temp_c",
+          "return_temp_c",
+          "power_kw",
+          "cop"
+        ],
+        "title": "HeatPumpDto",
+        "type": "object"
+      },
+      "LoginRequest": {
+        "properties": {
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "password": {
+            "title": "Password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ],
+        "title": "LoginRequest",
+        "type": "object"
+      },
+      "PmLogResponseDto": {
+        "properties": {
+          "log_id": {
+            "title": "Log Id",
+            "type": "string"
+          },
+          "recorded_at": {
+            "title": "Recorded At",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "log_id",
+          "status",
+          "recorded_at"
+        ],
+        "title": "PmLogResponseDto",
+        "type": "object"
+      },
+      "PointDetailDto": {
+        "properties": {
+          "active_priority": {
+            "title": "Active Priority",
+            "type": "integer"
+          },
+          "cur_status": {
+            "title": "Cur Status",
+            "type": "string"
+          },
+          "cur_val": {
+            "title": "Cur Val",
+            "type": "number"
+          },
+          "equip_id": {
+            "title": "Equip Id",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "is_writable": {
+            "title": "Is Writable",
+            "type": "boolean"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "max_val": {
+            "title": "Max Val",
+            "type": "number"
+          },
+          "min_val": {
+            "title": "Min Val",
+            "type": "number"
+          },
+          "p8_expires_at_iso": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P8 Expires At Iso"
+          },
+          "priority_array": {
+            "items": {
+              "$ref": "#/components/schemas/PrioritySlotDto"
+            },
+            "title": "Priority Array",
+            "type": "array"
+          },
+          "relinquish_default": {
+            "title": "Relinquish Default",
+            "type": "number"
+          },
+          "source_tag": {
+            "title": "Source Tag",
+            "type": "string"
+          },
+          "step_val": {
+            "title": "Step Val",
+            "type": "number"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "equip_id",
+          "label",
+          "source_tag",
+          "unit",
+          "min_val",
+          "max_val",
+          "step_val",
+          "is_writable",
+          "cur_val",
+          "cur_status",
+          "active_priority",
+          "relinquish_default"
+        ],
+        "title": "PointDetailDto",
+        "type": "object"
+      },
+      "PointOverrideRequestDto": {
+        "properties": {
+          "asset_id": {
+            "title": "Asset Id",
+            "type": "string"
+          },
+          "auto_relinquish_minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Auto Relinquish Minutes"
+          },
+          "operator_role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operator Role"
+          },
+          "pin_verified": {
+            "default": true,
+            "title": "Pin Verified",
+            "type": "boolean"
+          },
+          "priority_level": {
+            "default": 8,
+            "title": "Priority Level",
+            "type": "integer"
+          },
+          "target_value": {
+            "title": "Target Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "asset_id",
+          "target_value"
+        ],
+        "title": "PointOverrideRequestDto",
+        "type": "object"
+      },
+      "PointRelinquishRequestDto": {
+        "properties": {
+          "asset_id": {
+            "title": "Asset Id",
+            "type": "string"
+          },
+          "operator_role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operator Role"
+          },
+          "priority_level": {
+            "default": 8,
+            "title": "Priority Level",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "asset_id"
+        ],
+        "title": "PointRelinquishRequestDto",
+        "type": "object"
+      },
+      "PointTrendsResponseDto": {
+        "properties": {
+          "point_id": {
+            "title": "Point Id",
+            "type": "string"
+          },
+          "range": {
+            "default": "24h",
+            "title": "Range",
+            "type": "string"
+          },
+          "samples": {
+            "items": {
+              "$ref": "#/components/schemas/TrendSampleDto"
+            },
+            "title": "Samples",
+            "type": "array"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "point_id",
+          "unit",
+          "samples"
+        ],
+        "title": "PointTrendsResponseDto",
+        "type": "object"
+      },
+      "PrioritySlotDto": {
+        "properties": {
+          "expires_at_iso": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At Iso"
+          },
+          "is_locked_safety": {
+            "default": false,
+            "title": "Is Locked Safety",
+            "type": "boolean"
+          },
+          "level": {
+            "title": "Level",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "level",
+          "name"
+        ],
+        "title": "PrioritySlotDto",
+        "type": "object"
+      },
+      "PumpDto": {
+        "properties": {
+          "diff_pressure_kpa": {
+            "title": "Diff Pressure Kpa",
+            "type": "number"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "power_kw": {
+            "title": "Power Kw",
+            "type": "number"
+          },
+          "runtime_hours": {
+            "title": "Runtime Hours",
+            "type": "number"
+          },
+          "state": {
+            "title": "State",
+            "type": "string"
+          },
+          "vfd_percent": {
+            "title": "Vfd Percent",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "state",
+          "vfd_percent",
+          "diff_pressure_kpa",
+          "power_kw",
+          "runtime_hours"
+        ],
+        "title": "PumpDto",
+        "type": "object"
+      },
+      "SubmitPmLogRequestDto": {
+        "properties": {
+          "approach_temp_c": {
+            "title": "Approach Temp C",
+            "type": "number"
+          },
+          "asset_id": {
+            "title": "Asset Id",
+            "type": "string"
+          },
+          "checklist_id": {
+            "title": "Checklist Id",
+            "type": "string"
+          },
+          "checks": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "title": "Checks",
+            "type": "object"
+          },
+          "chwr_temp_c": {
+            "title": "Chwr Temp C",
+            "type": "number"
+          },
+          "chws_temp_c": {
+            "title": "Chws Temp C",
+            "type": "number"
+          },
+          "filter_delta_p_pa": {
+            "title": "Filter Delta P Pa",
+            "type": "integer"
+          },
+          "signed_at_iso": {
+            "title": "Signed At Iso",
+            "type": "string"
+          },
+          "signed_by_role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signed By Role"
+          }
+        },
+        "required": [
+          "checklist_id",
+          "asset_id",
+          "chws_temp_c",
+          "chwr_temp_c",
+          "approach_temp_c",
+          "filter_delta_p_pa",
+          "checks",
+          "signed_at_iso"
+        ],
+        "title": "SubmitPmLogRequestDto",
+        "type": "object"
+      },
+      "TicketDto": {
+        "properties": {
+          "asset_id": {
+            "title": "Asset Id",
+            "type": "string"
+          },
+          "assignee": {
+            "title": "Assignee",
+            "type": "string"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "photo_attachment_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Photo Attachment Ref"
+          },
+          "severity": {
+            "title": "Severity",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "asset_id",
+          "title",
+          "description",
+          "severity",
+          "assignee",
+          "status",
+          "created_at"
+        ],
+        "title": "TicketDto",
+        "type": "object"
+      },
+      "TokenResponse": {
+        "properties": {
+          "access_token": {
+            "title": "Access Token",
+            "type": "string"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "full_name": {
+            "title": "Full Name",
+            "type": "string"
+          },
+          "role": {
+            "title": "Role",
+            "type": "string"
+          },
+          "token_type": {
+            "default": "bearer",
+            "title": "Token Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "access_token",
+          "role",
+          "email",
+          "full_name"
+        ],
+        "title": "TokenResponse",
+        "type": "object"
+      },
+      "TrendSampleDto": {
+        "properties": {
+          "timestamp_iso": {
+            "title": "Timestamp Iso",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "timestamp_iso",
+          "value"
+        ],
+        "title": "TrendSampleDto",
+        "type": "object"
+      },
+      "UserMeResponse": {
+        "properties": {
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "full_name": {
+            "title": "Full Name",
+            "type": "string"
+          },
+          "role": {
+            "title": "Role",
+            "type": "string"
+          },
+          "site_scope": {
+            "title": "Site Scope",
+            "type": "string"
+          },
+          "user_id": {
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id",
+          "email",
+          "full_name",
+          "role",
+          "site_scope"
+        ],
+        "title": "UserMeResponse",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "title": "AetherBMS Cloud API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/alarms/{alarm_id}/ack": {
+      "post": {
+        "description": "Acknowledge an active alarm and record an immutable audit trail.",
+        "operationId": "acknowledge_alarm_api_v1_alarms__alarm_id__ack_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "alarm_id",
+            "required": true,
+            "schema": {
+              "title": "Alarm Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlarmAckRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandAckResponseDto"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Acknowledge Alarm",
+        "tags": [
+          "AetherBMS"
+        ]
+      }
+    },
+    "/api/v1/attendance": {
+      "post": {
+        "description": "Record geofenced field technician shift check-in or check-out.",
+        "operationId": "log_attendance_api_v1_attendance_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AttendanceRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttendanceResponseDto"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Log Attendance",
+        "tags": [
+          "AetherBMS"
+        ]
+      }
+    },
+    "/api/v1/audit-logs": {
+      "get": {
+        "description": "Return immutable control & CMMS audit trail entries (newest first).",
+        "operationId": "list_audit_logs_api_v1_audit_logs_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AuditLogDto"
+                  },
+                  "title": "Response List Audit Logs Api V1 Audit Logs Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Audit Logs",
+        "tags": [
+          "AetherBMS"
+        ]
+      }
+    },
+    "/api/v1/audit-logs/export": {
+      "get": {
+        "description": "Export written Facility Compliance Audit Report + full audit trail in CSV or Excel (.xlsx).",
+        "operationId": "export_audit_logs_report_api_v1_audit_logs_export_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "format",
+            "required": false,
+            "schema": {
+              "default": "csv",
+              "pattern": "^(csv|xlsx)$",
+              "title": "Format",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 500,
+              "maximum": 2000,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Export Audit Logs Report",
+        "tags": [
+          "AetherBMS"
+        ]
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "description": "Authenticate a user by email and password and issue a signed RBAC JWT.",
+        "operationId": "login_api_v1_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Login",
+        "tags": [
+          "Authentication"
+        ]
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "description": "Return current authenticated user's profile and RBAC role.",
+        "operationId": "me_api_v1_auth_me_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserMeResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Me",
+        "tags": [
+          "Authentication"
+        ]
+      }
+    },
+    "/api/v1/building/snapshot": {
+      "get": {
+        "description": "Return latest facility telemetry, zones, active alarms, and work orders.",
+        "operationId": "get_building_snapshot_api_v1_building_snapshot_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuildingSnapshotDto"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Building Snapshot",
+        "tags": [
+          "AetherBMS"
+        ]
+      }
+    },
+    "/api/v1/equipment": {
+      "get": {
+        "description": "List hospital equipment filterable by floor_code and brick_class.",
+        "operationId": "list_equipment_api_v1_equipment_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "floor_code",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Floor Code"
+            }
+          },
+          {
+            "in": "query",
+            "name": "brick_class",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Brick Class"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/EquipmentSummaryDto"
+                  },
+                  "title": "Response List Equipment Api V1 Equipment Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Equipment",
+        "tags": [
+          "AetherBMS"
+        ]
+      }
+    },
+    "/api/v1/floors": {
+      "get": {
+        "description": "Return all hospital levels (PLANT, B2, B1, GF, 1F..11F) with live load & alarm summaries.",
+        "operationId": "list_floors_api_v1_floors_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/FloorSummaryDto"
+                  },
+                  "title": "Response List Floors Api V1 Floors Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Floors",
+        "tags": [
+          "AetherBMS"
+        ]
+      }
+    },
+    "/api/v1/floors/{floor_code}/snapshot": {
+      "get": {
+        "description": "Return zones, equipment, priority points, and alarms scoped to a single floor.",
+        "operationId": "get_floor_snapshot_api_v1_floors__floor_code__snapshot_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "floor_code",
+            "required": true,
+            "schema": {
+              "title": "Floor Code",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FloorSnapshotDto"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Floor Snapshot",
+        "tags": [
+          "AetherBMS"
+        ]
+      }
+    },
+    "/api/v1/pm-logs": {
+      "post": {
+        "description": "Persist a preventive maintenance checklist submission.",
+        "operationId": "submit_pm_log_api_v1_pm_logs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitPmLogRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PmLogResponseDto"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Submit Pm Log",
+        "tags": [
+          "AetherBMS"
+        ]
+      }
+    },
+    "/api/v1/points": {
+      "get": {
+        "description": "Return all points and their full 16-level BACnet priority arrays.",
+        "operationId": "list_points_api_v1_points_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "equip_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Equip Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "floor_code",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Floor Code"
+            }
+          },
+          {
+            "in": "query",
+            "name": "writable_only",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Writable Only",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PointDetailDto"
+                  },
+                  "title": "Response List Points Api V1 Points Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Points",
+        "tags": [
+          "AetherBMS"
+        ]
+      }
+    },
+    "/api/v1/points/{point_id}/override": {
+      "post": {
+        "description": "Write a bounded Priority 8 manual override after RBAC & safety validation.",
+        "operationId": "override_point_api_v1_points__point_id__override_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "point_id",
+            "required": true,
+            "schema": {
+              "title": "Point Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PointOverrideRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandAckResponseDto"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Override Point",
+        "tags": [
+          "AetherBMS"
+        ]
+      }
+    },
+    "/api/v1/points/{point_id}/relinquish": {
+      "post": {
+        "description": "Write NULL to the specified priority slot (>=7) and restore next active priority.",
+        "operationId": "relinquish_point_api_v1_points__point_id__relinquish_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "point_id",
+            "required": true,
+            "schema": {
+              "title": "Point Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PointRelinquishRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandAckResponseDto"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Relinquish Point",
+        "tags": [
+          "AetherBMS"
+        ]
+      }
+    },
+    "/api/v1/points/{point_id}/trends": {
+      "get": {
+        "description": "Return historical trend samples (via TimescaleDB 5m continuous aggregate on PG).",
+        "operationId": "get_point_trends_api_v1_points__point_id__trends_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "point_id",
+            "required": true,
+            "schema": {
+              "title": "Point Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "range",
+            "required": false,
+            "schema": {
+              "default": "24h",
+              "title": "Range",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PointTrendsResponseDto"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Point Trends",
+        "tags": [
+          "AetherBMS"
+        ]
+      }
+    },
+    "/api/v1/tickets": {
+      "post": {
+        "description": "Create a CMMS work order ticket linked to an equipment asset.",
+        "operationId": "create_ticket_api_v1_tickets_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTicketRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketDto"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Ticket",
+        "tags": [
+          "AetherBMS"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Health Health Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health",
+        "tags": [
+          "Health"
+        ]
+      }
+    }
+  }
+}

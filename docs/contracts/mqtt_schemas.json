@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aetherbms.local/contracts/mqtt_schemas.json",
+  "title": "AetherBMS MQTT & Sparkplug B Message Contracts",
+  "description": "Machine-readable contracts exchanged between sim-adapter and backend via Mosquitto MQTT.",
+  "topics": {
+    "sparkplug_nbirth": {
+      "pattern": "spBv1.0/{site_id}/NBIRTH/{node_id}",
+      "qos": 1,
+      "schema": {
+        "$ref": "#/$defs/SparkplugBirthPayload"
+      }
+    },
+    "sparkplug_dbirth": {
+      "pattern": "spBv1.0/{site_id}/DBIRTH/{node_id}",
+      "qos": 1,
+      "schema": {
+        "$ref": "#/$defs/SparkplugBirthPayload"
+      }
+    },
+    "sparkplug_ndeath": {
+      "pattern": "spBv1.0/{site_id}/NDEATH/{node_id}",
+      "qos": 1,
+      "schema": {
+        "$ref": "#/$defs/SparkplugDeathPayload"
+      }
+    },
+    "sparkplug_ddata": {
+      "pattern": "spBv1.0/{site_id}/DDATA/{node_id}",
+      "qos": 0,
+      "schema": {
+        "$ref": "#/$defs/CanonicalTelemetryPayload"
+      }
+    },
+    "canonical_telemetry": {
+      "pattern": "bms/v1/telemetry/{site_id}",
+      "qos": 0,
+      "schema": {
+        "$ref": "#/$defs/CanonicalTelemetryPayload"
+      }
+    },
+    "priority_commands": {
+      "pattern": "bms/v1/commands/{site_id}",
+      "qos": 1,
+      "schema": {
+        "$ref": "#/$defs/PriorityCommandPayload"
+      }
+    },
+    "command_acks": {
+      "pattern": "bms/v1/acks/{site_id}",
+      "qos": 1,
+      "schema": {
+        "$ref": "#/$defs/CommandAckPayload"
+      }
+    }
+  },
+  "$defs": {
+    "SparkplugBirthPayload": {
+      "type": "object",
+      "required": ["node_id", "mode", "testcase", "timestamp"],
+      "properties": {
+        "node_id": { "type": "string", "const": "sim-adapter" },
+        "mode": { "type": "string", "enum": ["boptest", "mock-physics", "influx-replay"] },
+        "testcase": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": true
+    },
+    "SparkplugDeathPayload": {
+      "type": "object",
+      "required": ["node_id", "status"],
+      "properties": {
+        "node_id": { "type": "string" },
+        "status": { "type": "string", "enum": ["NDEATH", "DDEATH"] }
+      },
+      "additionalProperties": true
+    },
+    "CanonicalTelemetryPayload": {
+      "type": "object",
+      "description": "All values MUST be normalized to canonical units (°C, L/s, kW) before publishing.",
+      "required": ["timestamp", "metrics"],
+      "properties": {
+        "timestamp": { "type": "string", "format": "date-time" },
+        "metrics": {
+          "type": "object",
+          "additionalProperties": { "type": "number" }
+        },
+        "kpis": {
+          "type": ["object", "null"],
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "PriorityCommandPayload": {
+      "type": "object",
+      "description": "Control command published by backend on P8 override/relinquish; priorities 1-6 are strictly prohibited.",
+      "required": ["point_id", "priority_level", "activate"],
+      "properties": {
+        "point_id": { "type": "string" },
+        "source_tag": { "type": "string" },
+        "asset_id": { "type": "string" },
+        "priority_level": { "type": "integer", "minimum": 7, "maximum": 16 },
+        "activate": { "type": "integer", "enum": [0, 1] },
+        "value": { "type": ["number", "null"] },
+        "unit": { "type": "string" },
+        "expires_at": { "type": ["string", "null"], "format": "date-time" }
+      },
+      "additionalProperties": true
+    },
+    "CommandAckPayload": {
+      "type": "object",
+      "required": ["point_id", "priority_level", "activate", "boptest_u", "status"],
+      "properties": {
+        "point_id": { "type": "string" },
+        "asset_id": { "type": "string" },
+        "priority_level": { "type": "integer", "minimum": 7, "maximum": 16 },
+        "activate": { "type": "integer", "enum": [0, 1] },
+        "canonical_value": { "type": ["number", "null"] },
+        "boptest_u": { "type": "string" },
+        "status": { "type": "string", "enum": ["staged", "confirmed"] },
+        "confirmed_at": { "type": "string", "format": "date-time" },
+        "si_payload_sent": { "type": ["number", "null"] }
+      },
+      "additionalProperties": true
+    }
+  }
+}

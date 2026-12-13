@@ -1,19 +1,61 @@
-*.iml
-.gradle
-.kotlin
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
+# Operating System & IDE
 .DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
-local.properties
+Thumbs.db
+*.iml
+/.idea/
+/.vscode/
+New Text Document.txt
+
+# Environment & Secrets (keep .env.example templates)
 .env
+**/.env
+*.keystore
+*.jks
 debug.keystore
+**/debug.keystore
+google-services.json
+**/google-services.json
+local.properties
+**/local.properties
+
+# Android / Gradle Build Artifacts
+.gradle/
+**/.gradle/
+**/.kotlin/
+**/build/
+/captures/
+.externalNativeBuild/
+.cxx/
 .android-preview/
+
+# Python Virtual Environments & Caches
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+**/.pytest_cache/
+*.egg-info/
+*.db
+*.db-shm
+*.db-wal
+
+# Node / Web Frontend
+**/node_modules/
+web-2d-twin/dist/
+web-2d-twin/.vite/
+
+# Large Simulation Datasets & Cloned Subsystems
+data/*
+!data/.gitkeep
+boptest/
+boptest-upstream/
+
+# Ephemeral Indexing / Context Packaging / Logs
+graphify-out/.graphify_*
+graphify-out/cache/
+repomix-output*
+claude-mem/
+.claude-mem/
+*.log

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://repomix.com/schemas/latest/schema.json",
+  "output": {
+    "style": "markdown",
+    "filePath": "repomix-output.md",
+    "parsableStyle": false,
+    "headerText": "AetherBMS Scoped Context Bundle (raw simulation datasets and virtual environments excluded)",
+    "fileSummary": true,
+    "directoryStructure": true,
+    "removeComments": false,
+    "showLineNumbers": true
+  },
+  "include": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    "README.md",
+    "docker-compose.yml",
+    ".env.example",
+    "backend/**/*",
+    "sim-adapter/**/*",
+    "web-2d-twin/**/*",
+    "mobile-android/**/*",
+    "docs/**/*",
+    ".agents/**/*"
+  ],
+  "ignore": {
+    "useGitignore": true,
+    "useDefaultPatterns": true,
+    "customPatterns": [
+      "data/**",
+      "boptest/**",
+      "boptest-upstream/**",
+      "**/.venv/**",
+      "**/node_modules/**",
+      "web-2d-twin/dist/**",
+      "mobile-android/build/**",
+      "mobile-android/.gradle/**",
+      "mobile-android/.kotlin/**",
+      "mobile-android/app/build/**",
+      "mobile-android/public/assets/**",
+      "mobile-android/app/src/main/res/drawable/**",
+      "docs/screenshots/**",
+      "graphify-out/.graphify_*",
+      "**/__pycache__/**",
+      "**/*.pyc",
+      "sim-adapter/discovery_report.json",
+      "Cloud HVAC BMS App Blueprint.pdf",
+      "New Text Document.txt"
+    ]
+  }
+}

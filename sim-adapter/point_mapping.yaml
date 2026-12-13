@@ -1,0 +1,211 @@
+testcase: multizone_office_simple_air
+scenario:
+  time_period: peak_cool_day
+  electricity_price: dynamic
+step_seconds: 300
+
+telemetry:
+  - boptest_point: chi_reaTSup_y
+    canonical_point_id: ch01.chws_temp
+    source_unit: K
+    canonical_unit: °C
+    conversion: k_to_c
+
+  - boptest_point: chi_reaTRet_y
+    canonical_point_id: ch01.chwr_temp
+    source_unit: K
+    canonical_unit: °C
+    conversion: k_to_c
+
+  - boptest_point: chi_reaFloSup_y
+    canonical_point_id: ch01.chw_flow
+    source_unit: m3/s
+    canonical_unit: L/s
+    conversion: m3s_to_lps
+
+  - boptest_point: chi_reaPChi_y
+    canonical_point_id: ch01.power_kw
+    source_unit: W
+    canonical_unit: kW
+    conversion: w_to_kw
+
+  - boptest_point: chi_reaPPumDis_y
+    canonical_point_id: chwp01.power_kw
+    source_unit: W
+    canonical_unit: kW
+    conversion: w_to_kw
+
+  - boptest_point: heaPum_reaTSup_y
+    canonical_point_id: hp01.sup_temp
+    source_unit: K
+    canonical_unit: °C
+    conversion: k_to_c
+
+  - boptest_point: heaPum_reaTRet_y
+    canonical_point_id: hp01.ret_temp
+    source_unit: K
+    canonical_unit: °C
+    conversion: k_to_c
+
+  - boptest_point: heaPum_reaPHeaPum_y
+    canonical_point_id: hp01.power_kw
+    source_unit: W
+    canonical_unit: kW
+    conversion: w_to_kw
+
+  - boptest_point: hvac_reaAhu_TSup_y
+    canonical_point_id: ahu01.sup_air_temp
+    source_unit: K
+    canonical_unit: °C
+    conversion: k_to_c
+
+  - boptest_point: hvac_reaAhu_TRet_y
+    canonical_point_id: ahu01.ret_air_temp
+    source_unit: K
+    canonical_unit: °C
+    conversion: k_to_c
+
+  - boptest_point: hvac_reaAhu_dp_sup_y
+    canonical_point_id: ahu01.static_press_pa
+    source_unit: Pa
+    canonical_unit: Pa
+    conversion: identity
+
+  - boptest_point: hvac_reaAhu_PFanSup_y
+    canonical_point_id: ahu01.fan_power_kw
+    source_unit: W
+    canonical_unit: kW
+    conversion: w_to_kw
+
+  - boptest_point: hvac_reaZonCor_TZon_y
+    canonical_point_id: CORE_OT.temp
+    source_unit: K
+    canonical_unit: °C
+    conversion: k_to_c
+
+  - boptest_point: hvac_reaZonNor_TZon_y
+    canonical_point_id: NORTH_ICU.temp
+    source_unit: K
+    canonical_unit: °C
+    conversion: k_to_c
+
+  - boptest_point: hvac_reaZonSou_TZon_y
+    canonical_point_id: SOUTH_NICU.temp
+    source_unit: K
+    canonical_unit: °C
+    conversion: k_to_c
+
+  - boptest_point: hvac_reaZonEas_TZon_y
+    canonical_point_id: EAST_BMT.temp
+    source_unit: K
+    canonical_unit: °C
+    conversion: k_to_c
+
+  - boptest_point: hvac_reaZonWes_TZon_y
+    canonical_point_id: WEST_OPD.temp
+    source_unit: K
+    canonical_unit: °C
+    conversion: k_to_c
+
+  - boptest_point: hvac_reaZonCor_RHZon_y
+    canonical_point_id: CORE_OT.rh
+    source_unit: "0..1"
+    canonical_unit: "%"
+    conversion: frac_to_pct
+
+  - boptest_point: hvac_reaZonNor_RHZon_y
+    canonical_point_id: NORTH_ICU.rh
+    source_unit: "0..1"
+    canonical_unit: "%"
+    conversion: frac_to_pct
+
+  - boptest_point: hvac_reaZonSou_RHZon_y
+    canonical_point_id: SOUTH_NICU.rh
+    source_unit: "0..1"
+    canonical_unit: "%"
+    conversion: frac_to_pct
+
+  - boptest_point: hvac_reaZonEas_RHZon_y
+    canonical_point_id: EAST_BMT.rh
+    source_unit: "0..1"
+    canonical_unit: "%"
+    conversion: frac_to_pct
+
+  - boptest_point: hvac_reaZonWes_RHZon_y
+    canonical_point_id: WEST_OPD.rh
+    source_unit: "0..1"
+    canonical_unit: "%"
+    conversion: frac_to_pct
+
+controls:
+  - canonical_point_id: AHU01_SAT_SP
+    source_tag: ahu01.sup_air_sp
+    boptest_u: hvac_oveAhu_TSupSet_u
+    boptest_activate: hvac_oveAhu_TSupSet_activate
+    canonical_unit: °C
+    si_unit: K
+    conversion: k_to_c
+
+  - canonical_point_id: AHU01_DP_SP
+    source_tag: ahu01.dp_sp
+    boptest_u: hvac_oveAhu_dpSet_u
+    boptest_activate: hvac_oveAhu_dpSet_activate
+    canonical_unit: Pa
+    si_unit: Pa
+    conversion: identity
+
+  - canonical_point_id: AHU01_FAN_CMD
+    source_tag: ahu01.fan_spd_cmd
+    boptest_u: hvac_oveAhu_yFan_u
+    boptest_activate: hvac_oveAhu_yFan_activate
+    canonical_unit: "%"
+    si_unit: "0..1"
+    conversion: frac_to_pct
+
+  - canonical_point_id: AHU01_CCV_CMD
+    source_tag: ahu01.ccv_cmd
+    boptest_u: hvac_oveAhu_yCoo_u
+    boptest_activate: hvac_oveAhu_yCoo_activate
+    canonical_unit: "%"
+    si_unit: "0..1"
+    conversion: frac_to_pct
+
+  - canonical_point_id: CORE_OT.cooling_sp
+    source_tag: zone_cor.cooling_sp
+    boptest_u: hvac_oveZonSupCor_TZonCooSet_u
+    boptest_activate: hvac_oveZonSupCor_TZonCooSet_activate
+    canonical_unit: °C
+    si_unit: K
+    conversion: k_to_c
+
+  - canonical_point_id: NORTH_ICU.cooling_sp
+    source_tag: zone_nor.cooling_sp
+    boptest_u: hvac_oveZonSupNor_TZonCooSet_u
+    boptest_activate: hvac_oveZonSupNor_TZonCooSet_activate
+    canonical_unit: °C
+    si_unit: K
+    conversion: k_to_c
+
+  - canonical_point_id: SOUTH_NICU.cooling_sp
+    source_tag: zone_sou.cooling_sp
+    boptest_u: hvac_oveZonSupSou_TZonCooSet_u
+    boptest_activate: hvac_oveZonSupSou_TZonCooSet_activate
+    canonical_unit: °C
+    si_unit: K
+    conversion: k_to_c
+
+  - canonical_point_id: EAST_BMT.cooling_sp
+    source_tag: zone_eas.cooling_sp
+    boptest_u: hvac_oveZonSupEas_TZonCooSet_u
+    boptest_activate: hvac_oveZonSupEas_TZonCooSet_activate
+    canonical_unit: °C
+    si_unit: K
+    conversion: k_to_c
+
+  - canonical_point_id: WEST_OPD.cooling_sp
+    source_tag: zone_wes.cooling_sp
+    boptest_u: hvac_oveZonSupWes_TZonCooSet_u
+    boptest_activate: hvac_oveZonSupWes_TZonCooSet_activate
+    canonical_unit: °C
+    si_unit: K
+    conversion: k_to_c

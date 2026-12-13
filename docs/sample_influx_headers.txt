@@ -1,0 +1,36 @@
+Representative InfluxDB Raw Dataset Inspection
+==============================================
+
+Source Dataset Directory:
+  data/influx_raw/kmssh-nas_raw_influx_2026-07-12_to_2026-07-14
+
+Representative File Inspected:
+  data/influx_raw/kmssh-nas_raw_influx_2026-07-12_to_2026-07-14/components/2026-07-12/components_2026-07-12_0000-0600_IST.csv
+
+Detected File Format:
+  influx_pivoted_csv (InfluxDB v2 pivoted multi-table Flux CSV export; no #group/#datatype/#default annotation rows; each Flux table block is separated by a blank line and starts with its own header row because field columns vary per componentId)
+
+Timestamp Format:
+  ISO 8601 / RFC3339 UTC (e.g., 2026-07-11T18:30:00Z, corresponding to 2026-07-12T00:00:00+05:30 IST per manifest.json)
+
+Measurement & Tag Information (observed in file + manifest.json / README.txt):
+  - Bucket (from manifest.json): device_component
+  - Dataset measurements (from manifest.json): components, device
+  - Representative file _measurement: components
+  - Representative file tag/entity columns: componentId (e.g., kmssh-nas_1 in table 0; kmssh-nas_10 in table 1), siteId (kmssh-nas)
+  - Flux metadata columns: (leading empty index column), result, table, _time, _measurement
+  - Units: Not present in CSV headers or manifest.json (do not assume units without site metadata verification)
+
+Original Column Headers (Table 0, Line 1):
+,result,table,_time,_measurement,componentId,siteId,actuator,filterstatus,kva,kw,ra,status
+
+First Five Actual Sample Rows (Table 0, Lines 2-6):
+,_result,0,2026-07-11T18:30:00Z,components,kmssh-nas_1,kmssh-nas,0,0,0.81,0.8,24,1
+,_result,0,2026-07-11T18:31:00Z,components,kmssh-nas_1,kmssh-nas,0,0,0.82,0.8,24,1
+,_result,0,2026-07-11T18:32:00Z,components,kmssh-nas_1,kmssh-nas,0,0,0.81,0.79,24,1
+,_result,0,2026-07-11T18:33:00Z,components,kmssh-nas_1,kmssh-nas,0,0,0.81,0.8,24,1
+,_result,0,2026-07-11T18:34:00Z,components,kmssh-nas_1,kmssh-nas,0,0,0.82,0.8,23.9,1
+
+Additional Multi-Table Header Note (Observed at Table 1, Line 362 of the Same File):
+,result,table,_time,_measurement,componentId,siteId,actuator,ahum,atemp,brttemp_global,filterstatus,kva,kw,ra,status
+,_result,1,2026-07-11T18:30:00Z,components,kmssh-nas_10,kmssh-nas,94,66,26.1,23.5,0,0.49,0.49,22.5,1

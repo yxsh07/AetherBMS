@@ -1,0 +1,1 @@
+# Keep data/ directory tracked for local BOPTEST / InfluxDB replay files (raw CSVs are gitignored).
