@@ -54,7 +54,8 @@ boptest-upstream/
 
 # Ephemeral Indexing / Context Packaging / Logs
 graphify-out/.graphify_*
-graphify-out/cache/
+**/graphify-out/cache/
+backend/graphify-out/
 repomix-output*
 claude-mem/
 .claude-mem/
