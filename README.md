@@ -507,7 +507,18 @@ All metrics below are directly measured from this repository and live runs (neve
 
 ## Contributing & Cross-Agent Workflow
 
-1. Read [AGENTS.md](AGENTS.md) (`CLAUDE.md` imports `@AGENTS.md`; `GEMINI.md` stays synchronized) and the scoped `AGENTS.md` for the module you are modifying (`backend/`, `sim-adapter/`, `mobile-android/`, `web-2d-twin/`).
-2. For schema, protocol, or control-logic changes, draft a spec from [`docs/specs/_SPEC_TEMPLATE.md`](docs/specs/_SPEC_TEMPLATE.md) and record major decisions in [`docs/adr/`](docs/adr/README.md).
-3. Use [graphify-out/GRAPH_REPORT.md](graphify-out/GRAPH_REPORT.md) or `npx repomix <module>` (configured via [`repomix.config.json`](repomix.config.json)) for fast architectural onboarding without touching `data/` or `.venv/`.
-4. Verify all local test suites + OpenAPI contract check before opening a PR using [`.github/pull_request_template.md`](.github/pull_request_template.md).
+1. **Enable Local Git Hooks Once After Cloning**:
+   ```bash
+   git config core.hooksPath .githooks
+   ```
+   - `.githooks/pre-commit`: Blocks direct commits to `main`, files `> 10 MB`, and accidental commits of `data/influx_raw/`, `.venv/`, `node_modules/`, `.env`, or keystores.
+   - `.githooks/pre-push`: Verifies `docs/contracts/openapi.json` stays synced with FastAPI (`python docs/contracts/export_openapi.py --check`).
+   - Claude Code users also receive automated branch-status injection (`UserPromptSubmit`) and direct-edit blocking on `main` (`PreToolUse`) via [`.claude/settings.json`](.claude/settings.json).
+2. **Branch-First & Worktree Best Practices**:
+   - Branch off `main` (`git checkout -b feat/your-feature`) or create a worktree (`git worktree add ../AtherBMS-feat -b feat/your-feature`).
+   - [`.worktreeinclude`](.worktreeinclude) lists gitignored local essentials (`.env`, `mobile-android/local.properties`, `mobile-android/debug.keystore`) to carry into new worktrees.
+   - **Single Shared Docker/BOPTEST Stack**: Keep only one `docker compose` + BOPTEST (`:8001`) + Vite (`:5173`) stack running per machine; run worktree `pytest` specs using isolated SQLite (`backend/tests`) and reuse `.venv` / `node_modules` unless lockfiles changed.
+3. **Spec-First & Doc-Sync Before PR**:
+   - Read [AGENTS.md](AGENTS.md) (`CLAUDE.md` imports `@AGENTS.md`; `GEMINI.md` stays synchronized) and the scoped `AGENTS.md` for the module you are modifying (`backend/`, `sim-adapter/`, `mobile-android/`, `web-2d-twin/`).
+   - For schema, protocol, or control-logic changes, draft a spec from [`docs/specs/_SPEC_TEMPLATE.md`](docs/specs/_SPEC_TEMPLATE.md), update `docs/contracts/` & `docs/adr/`, and update module `AGENTS.md` / `README.md` before finishing.
+   - For structural changes, rebase onto `origin/main`, rebuild [graphify-out/GRAPH_REPORT.md](graphify-out/GRAPH_REPORT.md) (or inspect via `npx repomix <module>` using [`repomix.config.json`](repomix.config.json)), verify all tests locally, and open a PR using [`.github/pull_request_template.md`](.github/pull_request_template.md).

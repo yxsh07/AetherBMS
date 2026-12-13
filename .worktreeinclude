@@ -1,0 +1,5 @@
+# Gitignored local development essentials copied automatically into new Git worktrees.
+# Large simulation data (`data/`), `.venv/`, and `node_modules/` are intentionally excluded.
+.env
+mobile-android/local.properties
+mobile-android/debug.keystore

@@ -60,7 +60,26 @@ Tool shims (`CLAUDE.md`, `GEMINI.md`) defer to the invariants defined here. When
 
 ---
 
-## 5. Turnkey Prototype Dependencies & One-Prompt Agent Bootstrap
+## 5. Branch-First, Spec-First & Doc-Sync Workflow
+
+1. **Branch Off `main` Before Editing**: Never edit source files or commit directly on `main`. Always branch first (`git checkout -b <type>/<short-slug>`) or create an isolated worktree (`git worktree add ../AtherBMS-<slug> -b <type>/<short-slug>`). Local `.githooks/pre-commit` and `.claude/settings.json` hooks enforce this guard.
+2. **Spec-First for Complex Changes**: Draft a spec from `docs/specs/_SPEC_TEMPLATE.md` (or `/plan` Implementation Plan) before altering DB schemas, API/MQTT contracts, or BACnet priority safety logic.
+3. **Mandatory Doc-Sync Before Finishing Any PR**:
+   - Update the touched subsystem's scoped `AGENTS.md` (`backend/`, `sim-adapter/`, `mobile-android/`, `web-2d-twin/`) whenever module structure, commands, or invariants change.
+   - Update root `README.md` if setup steps, architecture diagrams, KPI/FDD formulas, or CLI flags change.
+   - Keep `docs/contracts/openapi.json` synced (`python docs/contracts/export_openapi.py`) and update `docs/contracts/mqtt_schemas.json` on MQTT payload changes.
+   - Record architectural decisions in `docs/adr/` (`0000-template.md`).
+4. **Rebuild `graphify-out/` After Rebase**: For structural changes (new/moved modules, renamed packages, or significant service refactors), rebase onto `origin/main` first and rebuild `graphify-out/` (`GRAPH_REPORT.md`, `graph.json`, `graph.html`) excluding `.graphify_*` and `graphify-out/cache/`.
+
+### Git Worktree Best Practices
+
+- **Include Untracked Essentials via `.worktreeinclude`**: `.env`, `mobile-android/local.properties`, and `mobile-android/debug.keystore` are listed in `.worktreeinclude` for automatic copy into new worktrees.
+- **Single Shared Docker & BOPTEST Port Rule**: Run only one shared `docker compose` stack (`TimescaleDB :5432`, `Mosquitto :1883`, `FastAPI :8000/:8080`, `BOPTEST :8001`, `web-2d-twin :5173`) per host machine. Run worktree tests against isolated SQLite fixtures (`pytest`) or point worktree `sim-adapter` scripts at the shared broker without starting conflicting containers.
+- **Reuse `.venv` & `node_modules` Across Worktrees**: Avoid cloning ~1 GB of duplicate environments per worktree—reuse the main checkout's `backend/.venv`, `sim-adapter/.venv`, and `web-2d-twin/node_modules` unless `requirements.txt` or `package-lock.json` changed.
+
+---
+
+## 6. Turnkey Prototype Dependencies & One-Prompt Agent Bootstrap
 
 Because this repository is a **full-stack prototype**, fresh clones omit heavy external runtimes (`boptest-upstream/`, Python `.venv/`, `web-2d-twin/node_modules/`, Android SDK + `Pixel_8_API_34` AVD, and `mobile-android/debug.keystore`). Any AI coding agent (`Codex CLI`, `Claude Code`, `Antigravity`, `Cursor`) MUST install and launch missing components autonomously via `.agents/skills/prototype-bootstrap-and-demo/SKILL.md` without asking the user to click through Android Studio GUI wizards:
 
@@ -72,7 +91,7 @@ Because this repository is a **full-stack prototype**, fresh clones omit heavy e
 
 ---
 
-## 6. Verification Commands (Run After Changes)
+## 7. Verification Commands (Run After Changes)
 
 ```powershell
 # 1. Backend tests & OpenAPI contract check

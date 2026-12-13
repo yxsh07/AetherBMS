@@ -54,3 +54,13 @@ This file defines always-active, non-negotiable architectural invariants and age
 - **Backend (`backend/`) & Simulation (`sim-adapter/`)**: Python 3.11+, full type hints, async FastAPI endpoints, Pydantic v2 schemas, SQLAlchemy 2.x async / parameterized SQL only (never string-interpolated SQL).
 - **Android (`mobile-android/`)**: Kotlin Coroutines + `StateFlow`, Jetpack Compose + Material 3, single-activity `NavHost` (`MainActivity.kt`), Compose `Canvas` for 2D floorplan and P&ID schematics, Vico for native trend charts, Room SQLite for offline CMMS outbox.
 - **Web 2D Twin (`web-2d-twin/`)**: TypeScript + React 18 + `@xyflow/react` + ECharts, strictly speaking to FastAPI HTTP/WebSocket contracts.
+
+---
+
+## 5. Branch-First, Spec-First & Doc-Sync Workflow
+
+1. **Branch Off `main` Before Editing**: Never edit or commit directly on `main`; always create a branch (`git checkout -b <type>/<slug>`) or Git worktree first.
+2. **Spec-First**: Draft a spec in `docs/specs/` (or `/plan` artifact) before multi-file, schema, protocol, or BACnet safety changes.
+3. **Doc-Sync Before PR**: Before finishing any PR, update the affected module's `AGENTS.md`, `README.md`, `docs/contracts/` (`python docs/contracts/export_openapi.py --check`), and `docs/adr/` as applicable.
+4. **Graphify Reindex After Rebase**: On structural refactors/additions, rebase onto `origin/main` and regenerate `graphify-out/` before pushing final commits.
+5. **Worktrees**: Use `.worktreeinclude` for `.env`, `mobile-android/local.properties`, and `mobile-android/debug.keystore`; share one Docker/BOPTEST port stack (`5432`, `1883`, `8000`, `8001`, `5173`) and reuse `.venv`/`node_modules`.

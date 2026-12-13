@@ -1,0 +1,24 @@
+#!/bin/sh
+set -eu
+
+find_python() {
+  for candidate in \
+    "backend/.venv/Scripts/python.exe" \
+    "backend/.venv/bin/python" \
+    "python3" \
+    "python"; do
+    if command -v "$candidate" >/dev/null 2>&1 || [ -x "$candidate" ]; then
+      if "$candidate" -c "import fastapi" >/dev/null 2>&1; then
+        printf '%s' "$candidate"
+        return 0
+      fi
+    fi
+  done
+  return 1
+}
+
+if PY_BIN="$(find_python)"; then
+  "$PY_BIN" docs/contracts/export_openapi.py --check
+else
+  echo "WARN: No local Python environment with FastAPI found; skipping local OpenAPI check before push (CI will enforce)." >&2
+fi
