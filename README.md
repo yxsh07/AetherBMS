@@ -37,6 +37,7 @@ The system is architected to solve three operational problems identified in comm
 - [Mobile & Digital Twin Operator Interfaces](#mobile--digital-twin-operator-interfaces)
 - [Technology Stack](#technology-stack)
 - [Repository Structure](#repository-structure)
+- [One-Prompt Mentor Demo (For AI Coding Agents)](#one-prompt-mentor-demo-for-ai-coding-agents)
 - [Reproducible Installation & Quick Start](#reproducible-installation--quick-start)
 - [Usage Examples](#usage-examples)
 - [Verified Implementation & Test Results](#verified-implementation--test-results)
@@ -288,6 +289,18 @@ AetherBMS/
 
 ---
 
+## One-Prompt Mentor Demo (For AI Coding Agents)
+
+When opening a fresh clone in **Antigravity**, **Codex CLI**, or **Claude Code**, the agent automatically reads [`AGENTS.md`](AGENTS.md) (or [`CLAUDE.md`](CLAUDE.md) / [`GEMINI.md`](GEMINI.md)) and discovers the full setup workflow in [`.agents/skills/prototype-bootstrap-and-demo/SKILL.md`](.agents/skills/prototype-bootstrap-and-demo/SKILL.md).
+
+Paste this single prompt to let the agent install missing dependencies (including IBPSA BOPTEST and the `Pixel_8_API_34` Android emulator headlessly) and start the complete mentor demo stack:
+
+```text
+Follow AGENTS.md and .agents/skills/prototype-bootstrap-and-demo/SKILL.md to install all missing prototype dependencies (Docker TimescaleDB/Mosquitto/FastAPI, IBPSA BOPTEST on port 8001, sim-adapter/.venv, web-2d-twin, and the headless Pixel_8_API_34 Android emulator with AetherBMS debug APK installed), start every service, verify /health is LIVE, and return the Web 2D Twin URL, Android emulator status, and demo login credentials so I can demo the live prototype to my mentor.
+```
+
+---
+
 ## Reproducible Installation & Quick Start
 
 ### Prerequisites
@@ -295,7 +308,8 @@ AetherBMS/
 - **Docker Engine + Docker Compose v2**
 - **Python 3.11+** (verified locally on `3.14.2` and in CI on `3.11`)
 - **Node.js 20+** (verified on `v22` / `v24`)
-- **JDK 21** + Android SDK Platform 36 (`compileSdk = 36`, `minSdk = 24`)
+- **JDK 21** + Android SDK Command-Line Tools (`sdkmanager` / `avdmanager`)
+- Hardware virtualization enabled on host (`WHPX`/Hyper-V on Windows, `KVM` on Linux, or `arm64-v8a` image on Apple Silicon)
 
 ### 1. Configure Environment & Start Cloud Infrastructure
 
@@ -313,9 +327,9 @@ curl http://localhost:8000/health
 ```
 *(Backend ports `8000` and `8080` are both mapped to container port `8000`; Swagger UI is served at `http://localhost:8000/docs`.)*
 
-### 2. Run the Simulation Adapter (`sim-adapter/`)
+### 2. Install & Run IBPSA BOPTEST + Simulation Adapter (`sim-adapter/`)
 
-Create a virtual environment and install dependencies:
+Create the Python virtual environment:
 ```bash
 python -m venv sim-adapter/.venv
 # Linux/macOS: source sim-adapter/.venv/bin/activate
@@ -323,18 +337,30 @@ python -m venv sim-adapter/.venv
 pip install -r sim-adapter/requirements.txt
 ```
 
-**Option A — Standalone Local Physics (no BOPTEST container required):**
-```bash
-python -u sim-adapter/boptest_bridge.py --mode mock-physics --tick-interval 2.5
-```
-
-**Option B — Full IBPSA BOPTEST Modelica Physics:**
-Clone IBPSA BOPTEST alongside the repo (excluded via `.gitignore`) and start its `web` and `worker` containers:
+**Option A — Full IBPSA BOPTEST Modelica Physics (Port `8001`, Zero Collision with FastAPI `:8000`):**
+Clone upstream BOPTEST into `boptest-upstream/` (gitignored) and remap its `web` service from `8000` to `8001`:
 ```bash
 git clone https://github.com/ibpsa/project1-boptest.git boptest-upstream
-# Configure BOPTEST web port to 8001 (to avoid colliding with FastAPI on 8000), then:
-cd boptest-upstream && docker compose up -d web worker provision && cd ..
+cat << 'EOF' > boptest-upstream/docker-compose.override.yml
+services:
+  web:
+    ports: !override
+      - "8001:8000"
+EOF
+cd boptest-upstream
+docker compose up -d web worker provision
+cd ..
+curl http://localhost:8001/testcases
+```
+Start the live BOPTEST co-simulation bridge (`multizone_office_simple_air`):
+```bash
 python -u sim-adapter/boptest_bridge.py --mode boptest --boptest-url http://localhost:8001 --tick-interval 3.0
+```
+*(Note: First-time initialization of the BOPTEST `peak_cool_day` scenario executes a 7-day Modelica FMU warmup (`604800s`), taking ~2.5–3 minutes before `POST /advance/{testid}` steps begin publishing live telemetry.)*
+
+**Option B — Standalone Local Physics (Instant Zero-Container Fallback):**
+```bash
+python -u sim-adapter/boptest_bridge.py --mode mock-physics --tick-interval 2.5
 ```
 
 ### 3. Start the Web 2D Digital Twin (`web-2d-twin/`)
@@ -346,11 +372,35 @@ npm run dev
 # Open http://localhost:5173 (override backend host via VITE_API_BASE_URL if not :8000)
 ```
 
-### 4. Build & Launch Android Client (`mobile-android/`)
+### 4. Headless Android Emulator Setup (`Pixel_8_API_34`) & APK Install
+
+AI coding agents (or teammates without opening Android Studio GUI) can provision the exact prototype emulator (`Pixel_8_API_34` — Android 14 / API 34, `google_apis`, `x86_64`, `pixel_8`, 2 GB RAM) non-interactively via Android SDK CLI tools:
 
 ```bash
+# 1. Accept SDK licenses and install required packages + reference system image
+#    (Use system-images;android-34;google_apis;arm64-v8a on Apple Silicon Macs)
+yes | sdkmanager --licenses
+sdkmanager "platform-tools" "emulator" "platforms;android-36" "build-tools;36.0.0" "system-images;android-34;google_apis;x86_64"
+
+# 2. Create the Pixel_8_API_34 virtual device
+echo "no" | avdmanager create avd --force -n Pixel_8_API_34 -k "system-images;android-34;google_apis;x86_64" --device "pixel_8"
+
+# 3. Boot emulator in the background (Windows PowerShell / Linux-macOS)
+# PowerShell: Start-Process "$env:LOCALAPPDATA\Android\Sdk\emulator\emulator.exe" -ArgumentList "-avd","Pixel_8_API_34","-no-snapshot-load"
+# Bash:       nohup emulator -avd Pixel_8_API_34 -no-snapshot-load >/tmp/emulator.log 2>&1 &
+adb wait-for-device
+adb shell getprop sys.boot_completed   # wait until 1
+
+# 4. Generate disposable debug.keystore if absent, install & launch APK
 cd mobile-android
-./gradlew compileDebugKotlin assembleDebug
+if [ ! -f debug.keystore ]; then
+  keytool -genkeypair -v -keystore debug.keystore \
+    -alias androiddebugkey -storepass android -keypass android \
+    -keyalg RSA -keysize 2048 -validity 10000 \
+    -dname "CN=Android Debug,O=Android,C=US"
+fi
+./gradlew installDebug --no-daemon
+adb shell monkey -p com.aistudio.aetherbms.hxkprv -c android.intent.category.LAUNCHER 1
 ```
 On Android Emulator, configure Server URL to `http://10.0.2.2:8000` (or `:8080` if host port `8000` is occupied) in the Sign-In settings dialog.
 

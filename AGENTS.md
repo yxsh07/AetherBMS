@@ -16,7 +16,7 @@ Tool shims (`CLAUDE.md`, `GEMINI.md`) defer to the invariants defined here. When
 | `docs/adr/` | Architecture Decision Records (`0000-template.md`, `0001`–`0004`) | [docs/adr/README.md](docs/adr/README.md) |
 | `docs/contracts/` | Exported FastAPI `openapi.json`, Sparkplug B / MQTT `mqtt_schemas.json`, schema check helper | [docs/contracts/README.md](docs/contracts/README.md) |
 | `docs/specs/` | Feature & protocol specification templates for Spec-Driven PRs | [docs/specs/README.md](docs/specs/README.md) |
-| `.agents/skills/` | Domain workflow skills (`timescaledb-hvac-backend`, `boptest-adapter`, `android-cloud-bridge`, `aetherbms-e2e-testing`) | — |
+| `.agents/skills/` | Domain workflow skills (`prototype-bootstrap-and-demo`, `timescaledb-hvac-backend`, `boptest-adapter`, `android-cloud-bridge`, `aetherbms-e2e-testing`) | — |
 | `graphify-out/` | Pre-indexed structural knowledge graph (`GRAPH_REPORT.md`, `graph.json`) for fast codebase queries | — |
 
 ---
@@ -49,6 +49,7 @@ Tool shims (`CLAUDE.md`, `GEMINI.md`) defer to the invariants defined here. When
 ## 4. Portable Skills & Tooling Conventions
 
 - **Skills (`.agents/skills/`)**: Read the matching `SKILL.md` before working in a domain:
+  - `prototype-bootstrap-and-demo` -> `.agents/skills/prototype-bootstrap-and-demo/SKILL.md` (**Read this FIRST whenever setting up dependencies, installing BOPTEST/Android Emulator headlessly, or running a one-prompt full-stack demo**)
   - `timescaledb-hvac-backend` -> `.agents/skills/timescaledb-hvac-backend/SKILL.md`
   - `boptest-adapter` -> `.agents/skills/boptest-adapter/SKILL.md`
   - `android-cloud-bridge` -> `.agents/skills/android-cloud-bridge/SKILL.md`
@@ -59,7 +60,19 @@ Tool shims (`CLAUDE.md`, `GEMINI.md`) defer to the invariants defined here. When
 
 ---
 
-## 5. Verification Commands (Run After Changes)
+## 5. Turnkey Prototype Dependencies & One-Prompt Agent Bootstrap
+
+Because this repository is a **full-stack prototype**, fresh clones omit heavy external runtimes (`boptest-upstream/`, Python `.venv/`, `web-2d-twin/node_modules/`, Android SDK + `Pixel_8_API_34` AVD, and `mobile-android/debug.keystore`). Any AI coding agent (`Codex CLI`, `Claude Code`, `Antigravity`, `Cursor`) MUST install and launch missing components autonomously via `.agents/skills/prototype-bootstrap-and-demo/SKILL.md` without asking the user to click through Android Studio GUI wizards:
+
+1. **Docker Core (`docker-compose.yml`)**: `cp .env.example .env && docker compose up -d --build` (TimescaleDB PG16 `:5432`, Mosquitto `:1883`, FastAPI `:8000` / `:8080`).
+2. **IBPSA BOPTEST (`boptest-upstream/`, port `8001`)**: Clone `https://github.com/ibpsa/project1-boptest`, add `docker-compose.override.yml` mapping web `"8001:8000"` (`!override`, avoiding collision with FastAPI `:8000`), and run `docker compose up -d web worker provision`.
+3. **Simulation Adapter (`sim-adapter/.venv`)**: Install `sim-adapter/requirements.txt` and run `python -u sim-adapter/boptest_bridge.py --mode boptest --boptest-url http://localhost:8001 --tick-interval 3.0` (or `--mode mock-physics` for instant fallback).
+4. **Web 2D Twin (`web-2d-twin/`)**: `npm ci && npm run dev` (`http://127.0.0.1:5173`).
+5. **Headless Android SDK + Reference Emulator (`Pixel_8_API_34`)**: Install `platform-tools`, `emulator`, `platforms;android-36`, `build-tools;36.0.0`, and `system-images;android-34;google_apis;x86_64` via `sdkmanager`, create `Pixel_8_API_34` (`--device "pixel_8"`) via `avdmanager`, boot `emulator` in the background, generate `debug.keystore` via `keytool` if missing, run `./gradlew installDebug --no-daemon`, and launch `com.aistudio.aetherbms.hxkprv`.
+
+---
+
+## 6. Verification Commands (Run After Changes)
 
 ```powershell
 # 1. Backend tests & OpenAPI contract check

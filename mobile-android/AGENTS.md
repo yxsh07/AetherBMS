@@ -31,6 +31,16 @@ Read root [AGENTS.md](../AGENTS.md) and `.agents/skills/android-cloud-bridge/SKI
 ```bash
 cd mobile-android
 ./gradlew testDebugUnitTest compileDebugKotlin --no-daemon
-./gradlew assembleDebug --no-daemon
+./gradlew installDebug --no-daemon
 ```
+
+## Headless Emulator Provisioning (Agent Reference AVD: `Pixel_8_API_34`)
+
+When setting up the emulator autonomously on a fresh machine (do not ask the user to use Android Studio GUI):
+- **SDK Packages (`sdkmanager`)**: `platform-tools`, `emulator`, `platforms;android-36`, `build-tools;36.0.0`, `system-images;android-34;google_apis;x86_64` (use `arm64-v8a` on Apple Silicon).
+- **Create AVD**: `echo "no" | avdmanager create avd --force -n Pixel_8_API_34 -k "system-images;android-34;google_apis;x86_64" --device "pixel_8"` (2 GB RAM).
+- **Boot in Background**: `Start-Process "$env:LOCALAPPDATA\Android\Sdk\emulator\emulator.exe" -ArgumentList "-avd","Pixel_8_API_34","-no-snapshot-load"` (Windows) or `nohup emulator -avd Pixel_8_API_34 -no-snapshot-load &` (Linux/macOS), then `adb wait-for-device`.
+- **Debug Keystore**: Generate with `keytool` (`alias androiddebugkey`, pass `android`) at `mobile-android/debug.keystore` before `./gradlew installDebug` if absent.
+- **Launch App**: `adb shell monkey -p com.aistudio.aetherbms.hxkprv -c android.intent.category.LAUNCHER 1` (target Backend URL: `http://10.0.2.2:8000` or `:8080`).
+
 Unit tests live in `app/src/test/java/com/example/` (`RemoteRepositorySafetyTest`, `KtorApiAndWebSocketTest`, `MultiFloorAndroidTest`, `AuditReportExporterTest`, Robolectric & JUnit tests).
