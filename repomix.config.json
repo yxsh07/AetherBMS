@@ -41,6 +41,7 @@
       "mobile-android/public/assets/**",
       "mobile-android/app/src/main/res/drawable/**",
       "docs/screenshots/**",
+      "docs/images/**",
       "graphify-out/.graphify_*",
       "**/__pycache__/**",
       "**/*.pyc",
