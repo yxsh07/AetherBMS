@@ -104,7 +104,7 @@ jobs:
         working-directory: mobile-android
         run: |
           chmod +x gradlew
-          ./gradlew testDebugUnitTest compileDebugKotlin --no-daemon
+          ./gradlew testDebugUnitTest compileDebugKotlin --no-daemon --stacktrace
 
   contracts-and-docs-check:
     name: Contracts, Docs & Repo Hygiene
